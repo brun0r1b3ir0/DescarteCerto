@@ -58,8 +58,9 @@ Desktop (≥ 1024px): painel lateral fixo à esquerda e mapa ocupando o resto da
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ ● Descarte Certo                  [Sugerir ponto] Painel │  cabeçalho 64px, fundo placa
+│ ● Descarte Certo                Mapa Sugerir ponto Painel │  cabeçalho, fundo placa
 ├───────────────┬──────────────────────────────────────────┤
+│ título        │                                          │
 │ Filtrar por   │                                          │
 │ tipo          │                                          │
 │ (chips)       │              MAPA                        │
@@ -71,21 +72,24 @@ Desktop (≥ 1024px): painel lateral fixo à esquerda e mapa ocupando o resto da
    ~360px
 ```
 
-Celular (< 1024px): empilhado. Cabeçalho, chips de filtro (com quebra de linha, sem rolagem horizontal), mapa com cerca de 60vh e o conteúdo do painel abaixo.
+Celular (< 1024px): empilhado. Cabeçalho com a navegação em uma segunda linha, título, chips de filtro (com quebra de linha, sem rolagem horizontal), mapa com cerca de 60vh e a lista abaixo. Na tela de sugerir, o mapa (50vh) vem antes dos campos.
 
 ```
 ┌────────────────────┐
-│ ● Descarte Certo ≡ │
+│ ● Descarte Certo   │
+│ Mapa Sugerir Painel│
 ├────────────────────┤
+│ título             │
 │ (chips em linhas)  │
 ├────────────────────┤
-│                    │
 │       MAPA         │
 │      (60vh)        │
 ├────────────────────┤
-│ formulário/lista   │
+│ lista / formulário │
 └────────────────────┘
 ```
+
+A ordem no HTML é a mesma ordem visual do celular. No desktop, um CSS grid põe o mapa na coluna da direita, ocupando todas as linhas, e assim a ordem do teclado acompanha o que se vê.
 
 O conteúdo do painel fica alinhado à esquerda. Nada de texto centralizado, exceto estados vazios curtos.
 
@@ -97,7 +101,7 @@ O conteúdo do painel fica alinhado à esquerda. Nada de texto centralizado, exc
 - **Marcador**: `L.divIcon` com SVG inline (pino `placa` com centro `cobre`). Isso evita o problema conhecido dos ícones padrão do Leaflet no bundler e dispensa imagens. Tamanho 32×40px.
 - **Popup do ponto**: nome (Bricolage, 1,125rem), bairro, endereço, horário e tipos aceitos em uma lista de etiquetas pequenas (`placa-clara`).
 - **Campos de formulário**: `<label>` visível sempre (nunca só placeholder), borda `borda`, foco com anel `placa`, erro em `erro` logo abaixo do campo, ligado ao campo por `aria-describedby`. A validação roda no `blur` e no envio. Quando o envio falha, um resumo de erros com `role="alert"` recebe o foco.
-- **Seleção da posição**: texto de ajuda "Clique no mapa para marcar o local". Depois do clique, um marcador temporário em `cobre` e as coordenadas exibidas.
+- **Seleção da posição**: texto de ajuda "Clique no mapa para marcar o local". Depois do clique, um marcador temporário em `cobre` e as coordenadas exibidas. Para quem usa teclado, o botão "Marcar o centro do mapa" sobre o mapa: o mapa se move com as setas e o botão marca o centro.
 - **Status**: etiquetas com texto. Pendente em `cobre`, Aprovado em `placa`, Rejeitado em `erro`.
 - **Ícones**: SVG inline, poucos e com `aria-hidden="true"`. Sem emojis e sem biblioteca de ícones.
 

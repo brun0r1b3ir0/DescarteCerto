@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Tokens de frontend/DESIGN.md */
+@theme {
+  --color-placa: #166534;
+  --color-placa-escura: #14532d;
+  --color-placa-clara: #dcefe1;
+  --color-cobre: #b45309;
+  --color-fundo: #f3f7f2;
+  --color-superficie: #ffffff;
+  --color-tinta: #14241b;
+  --color-tinta-suave: #4b5e52;
+  --color-borda: #d5e2d8;
+  --color-erro: #b91c1c;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Leaflet: popups e controles no estilo da marca */
+.leaflet-container {
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+}
+.leaflet-popup-content {
+  margin: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.marcador-ponto {
+  background: none;
+  border: none;
+}
